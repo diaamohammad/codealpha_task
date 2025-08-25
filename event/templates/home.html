@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>نظام تسجيل الفعاليات</title>
+</head>
+<body>
+    <h1>مرحبًا بك في نظام تسجيل الفعاليات</h1>
+    {% if user.is_authenticated %}
+        <p>مرحبًا، {{ user.username }}!</p>
+        <p><a href="/api/events/">شوف الفعاليات</a></p>
+        <p><a href="/api/registrations/">شوف تسجيلاتك</a></p>
+        <p><a href="/accounts/logout/">تسجيل الخروج</a></p>
+    {% else %}
+        <p><a href="/accounts/login/">سجل دخول</a> أو <a href="/accounts/signup/">إنشاء حساب</a></p>
+    {% endif %}
+</body>
+</html>

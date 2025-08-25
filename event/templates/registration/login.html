@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>تسجيل الدخول</title>
+</head>
+<body>
+    <h2>تسجيل الدخول</h2>
+    {% if form.errors %}
+        <p style="color: red;">اسم المستخدم أو كلمة السر غلط. جرب تاني.</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">دخول</button>
+    </form>
+    <p>مش عندك حساب؟ <a href="/accounts/signup/">سجّل هنا</a></p>
+</body>
+</html>
